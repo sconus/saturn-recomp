@@ -1,0 +1,15 @@
+; 68000 side of scudma.s: four longs into sound RAM at $3000, then the
+; SCU sound request (MCIEB and MCIPD bit 5)
+        .base   0
+        .long   $7fff0
+        .long   start
+        .org    $400
+start:  lea     $3000,a1
+        move.l  #$11223344,(a1)+
+        move.l  #$55667788,(a1)+
+        move.l  #$99aabbcc,(a1)+
+        move.l  #$ddeeff00,(a1)+
+        lea     $100000,a0
+        move.w  #$0020,$42a(a0)
+        move.w  #$0020,$42c(a0)
+done:   bra.s   done

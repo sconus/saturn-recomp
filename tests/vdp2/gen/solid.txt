@@ -1,0 +1,5 @@
+        ; characters 1-4 (16 colours, 32 bytes each): every dot 1, 2, 3, 4
+        .long   0x25E00021, 16, 0x1111
+        .long   0x25E00041, 16, 0x2222
+        .long   0x25E00061, 16, 0x3333
+        .long   0x25E00081, 16, 0x4444

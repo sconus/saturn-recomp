@@ -1,0 +1,36 @@
+MENU Disc > Open Disc...  key=cmd+o  cmd=1
+MENU Disc > Reset  key=cmd+r  cmd=2
+MENU View > Scale 1x  key=cmd+1  cmd=3
+MENU View > Scale 2x  key=cmd+2  cmd=4
+MENU View > Scale 3x  key=cmd+3  cmd=5
+MENU View > Scale 4x  key=cmd+4  cmd=6
+MENU View > Scale 5x  key=cmd+5  cmd=23
+MENU View > Scale 6x  key=cmd+6  cmd=24
+MENU View > Full Screen  key=cmd+return  cmd=7
+MENU View > Show FPS  key=(none)  cmd=19
+MENU View > Scaling: Sharp  key=(none)  cmd=25
+MENU View > Scaling: Fill  key=(none)  cmd=26
+MENU View > Scaling: Stretch  key=(none)  cmd=27
+MENU View > Shape: Square Pixels  key=(none)  cmd=28
+MENU View > Shape: 4:3  key=(none)  cmd=29
+MENU View > Filter: Off  key=(none)  cmd=30
+MENU View > Filter: Scanlines  key=(none)  cmd=31
+MENU View > Filter: CRT  key=(none)  cmd=32
+MENU View > Polygons: Original  key=(none)  cmd=33
+MENU View > Polygons: 2x  key=(none)  cmd=34
+MENU View > Polygons: 3x  key=(none)  cmd=35
+MENU View > Polygons: 4x  key=(none)  cmd=36
+MENU Sound > Volume Up  key=cmd+up  cmd=8
+MENU Sound > Volume Down  key=cmd+down  cmd=9
+MENU Sound > Mute  key=shift+cmd+m  cmd=10
+MENU State > Save State  key=cmd+s  cmd=11
+MENU State > Load State  key=cmd+l  cmd=12
+MENU State > Slot 1  key=ctrl+1  cmd=13
+MENU State > Slot 2  key=ctrl+2  cmd=14
+MENU State > Slot 3  key=ctrl+3  cmd=15
+MENU State > Slot 4  key=ctrl+4  cmd=16
+MENU State > Rewind  key=(none)  cmd=17
+MENU State > Pause Menu  key=cmd+p  cmd=18
+MENU Capture > Record Movie  key=(none)  cmd=20
+MENU Capture > Save Picture  key=(none)  cmd=21
+MENU Capture > Show Recordings Folder  key=(none)  cmd=22

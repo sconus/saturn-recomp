@@ -1,0 +1,43 @@
+; 68000 side of tone.s: a square wave on slot 0 (16-bit samples 8000,
+; 8000, -8000, -8000 looped, EGHOLD, TL 0x10 = half level), timer A
+; interrupts counted in d7 (level 1), key off after the third, and after
+; the fifth the count stored at $1000 and the SCU sound request raised
+        .base   0
+        .long   $7fff0          ; SSP
+        .long   start           ; PC
+        .org    $64
+        .long   timer           ; level 1 autovector
+        .org    $400
+start:  lea     $100000,a0      ; the SCSP
+        lea     $2000,a1        ; the waveform
+        move.w  #8000,(a1)+
+        move.w  #8000,(a1)+
+        move.w  #-8000,(a1)+
+        move.w  #-8000,(a1)+
+        move.w  #8000,(a1)+
+        move.w  #$000f,$400(a0) ; MVOL 15
+        move.w  #$2000,2(a0)    ; slot 0: SA $2000
+        clr.w   4(a0)           ; LSA 0
+        move.w  #4,6(a0)        ; LEA 4
+        move.w  #$003f,8(a0)    ; EGHOLD, AR 31
+        move.w  #$3c1f,$a(a0)   ; KRS off, DL 0, RR 31
+        move.w  #$0010,$c(a0)   ; TL $10: -6 dB
+        move.w  #$e000,$16(a0)  ; DISDL 7, centre
+        move.w  #$0040,$424(a0) ; SCILV0 bit 6: timer A at level 1
+        move.w  #$0040,$41e(a0) ; SCIEB: timer A
+        moveq   #0,d7
+        move.w  #$1820,(a0)     ; KYONEX, KYONB, normal loop
+        move.w  #$00fe,$418(a0) ; timer A: 0xFE, every sample
+        move    #$2000,sr
+w3:     cmpi.w  #3,d7
+        bne.s   w3
+        move.w  #$1020,(a0)     ; KYONEX, KYONB 0: release
+w5:     cmpi.w  #5,d7
+        bne.s   w5
+        move.w  d7,$1000.w
+        move.w  #$0020,$42a(a0) ; MCIEB bit 5
+        move.w  #$0020,$42c(a0) ; MCIPD bit 5: the SCU sound request
+done:   bra.s   done
+timer:  move.w  #$0040,$422(a0) ; SCIRE: timer A
+        addq.w  #1,d7
+        rte

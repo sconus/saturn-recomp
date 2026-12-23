@@ -1,0 +1,139 @@
+# m68kasm encodings, worked out by hand from the opcode tables in section 4
+# of Motorola's M68000 Programmer's Reference Manual. Each instruction is
+# assembled at address $1000. Format: instruction | words in hex
+nop                         | 4e71
+move.w d0,d1                | 3200
+move.l (a0)+,d0             | 2018
+move.b d1,-(a7)             | 1f01
+move.w #$1234,(8,a2)        | 357c 1234 0008
+move.l $12345678,$7abc.w    | 21f9 1234 5678 7abc
+move.w d0,$ffff9abc.w       | 31c0 9abc
+movea.l a0,a1               | 2248
+move.w d0,a1                | 3240
+move.w $1234,d0             | 3039 0000 1234
+move.b #$ff,d0              | 103c 00ff
+move.w -4(a6),d0            | 302e fffc
+move.l (-1,a0,d0.l),d1      | 2230 08ff
+move.w ($1010,pc,d0.w),d1   | 323b 000e
+move.w #%1010,d0            | 303c 000a
+move.w #$10+2*3,d0          | 303c 0016
+move sr,d0                  | 40c0
+move d0,ccr                 | 44c0
+move #$2700,sr              | 46fc 2700
+move.w (a0),sr              | 46d0
+move a0,usp                 | 4e60
+move usp,a1                 | 4e69
+moveq #-1,d3                | 76ff
+moveq #127,d0               | 707f
+lea (8,a0),a1               | 43e8 0008
+lea 8(a0),a1                | 43e8 0008
+lea ($1010,pc),a0           | 41fa 000e
+lea $1010(pc),a0            | 41fa 000e
+lea (2,a0,d1.w),a2          | 45f0 1002
+lea (a0,a1.l),a2            | 45f0 9800
+jsr (a0)                    | 4e90
+jmp $2000.w                 | 4ef8 2000
+pea (a1)                    | 4851
+bra.s $1010                 | 600e
+bra $1000                   | 6000 fffe
+bne.s $0ff0                 | 66ee
+bsr $1100                   | 6100 00fe
+beq $1004                   | 6700 0002
+bhs.s $1004                 | 6402
+blo.s $1004                 | 6502
+dbf d0,$1000                | 51c8 fffe
+dbra d1,$1000               | 51c9 fffe
+dbeq d2,$1010               | 57ca 000e
+seq d0                      | 57c0
+st (a0)                     | 50d0
+sf d1                       | 51c1
+addq.l #1,d0                | 5280
+subq.w #8,a0                | 5148
+addq.b #8,(a1)+             | 5019
+add.w d1,d0                 | d041
+add.l d0,(a0)               | d190
+add.w a1,d0                 | d049
+add.l #$10000,d0            | d0bc 0001 0000
+adda.l d0,a1                | d3c0
+add.w d0,a1                 | d2c0
+addi.w #$100,d0             | 0640 0100
+addi.l #1,(a0)              | 0690 0000 0001
+addx.l d1,d0                | d181
+addx.w -(a1),-(a0)          | d149
+sub.b d1,d0                 | 9001
+suba.w a0,a1                | 92c8
+subi.b #1,d0                | 0400 0001
+subx.b d0,d1                | 9300
+cmp.l d0,d1                 | b280
+cmpa.l a0,a1                | b3c8
+cmp.w (a0),a2               | b4d0
+cmpi.w #5,d0                | 0c40 0005
+cmpm.b (a0)+,(a1)+          | b308
+and.w d0,d1                 | c240
+and.l d1,(a0)               | c390
+andi.b #$0f,d0              | 0200 000f
+andi #$fe,ccr               | 023c 00fe
+andi #$f8ff,sr              | 027c f8ff
+or.b (a0),d0                | 8010
+ori #$0700,sr               | 007c 0700
+ori #1,ccr                  | 003c 0001
+eor.l d0,d1                 | b181
+eori.w #$ffff,(a0)          | 0a50 ffff
+eori #$1f,ccr               | 0a3c 001f
+not.b d0                    | 4600
+neg.w d1                    | 4441
+negx.l (a0)                 | 4090
+clr.w -(a0)                 | 4260
+tst.l d7                    | 4a87
+nbcd d0                     | 4800
+tas (a0)                    | 4ad0
+swap d3                     | 4843
+ext.w d1                    | 4881
+ext.l d1                    | 48c1
+link a6,#-8                 | 4e56 fff8
+unlk a6                     | 4e5e
+exg d0,d1                   | c141
+exg a0,a1                   | c149
+exg d2,a3                   | c58b
+exg a3,d2                   | c58b
+chk (a0),d1                 | 4390
+mulu d1,d0                  | c0c1
+muls #3,d0                  | c1fc 0003
+divu (a0),d1                | 82d0
+divs d2,d3                  | 87c2
+abcd d1,d0                  | c101
+abcd -(a1),-(a0)            | c109
+sbcd d1,d0                  | 8101
+asl.w #1,d0                 | e340
+asl d0                      | e340
+asr.l d1,d2                 | e2a2
+lsr.b #8,d0                 | e008
+lsl.w d0,d1                 | e169
+roxr.w #2,d0                | e450
+roxl.l #1,d0                | e390
+ror.b #4,d1                 | e819
+rol.w d2,d3                 | e57b
+asl (a0)                    | e1d0
+lsr $2000.w                 | e2f8 2000
+roxl (a1)+                  | e5d9
+ror -(a2)                   | e6e2
+btst d0,d1                  | 0101
+bchg d1,(a0)                | 0350
+bclr #3,d0                  | 0880 0003
+bset #7,(a0)+               | 08d8 0007
+btst #1,($1010,pc)          | 083a 0001 000c
+movem.l d0-d7/a0-a6,-(sp)   | 48e7 fffe
+movem.l (sp)+,d0-d7/a0-a6   | 4cdf 7fff
+movem.w d0/a1,(a0)          | 4890 0201
+movem.w d1,-(a7)            | 48a7 4000
+movem.l (8,a0),d0-d1        | 4ce8 0003 0008
+movep.w d0,(0,a0)           | 0188 0000
+movep.l (2,a1),d3           | 0749 0002
+trap #15                    | 4e4f
+stop #$2000                 | 4e72 2000
+rts                         | 4e75
+rte                         | 4e73
+rtr                         | 4e77
+trapv                       | 4e76
+reset                       | 4e70
+illegal                     | 4afc

@@ -1,0 +1,12 @@
+; 68000 side of pollram.s: sets a flag in sound RAM at once, then counts
+; at $1002 until the SH-2 writes a token at $1004, and echoes it to $1006
+        .base   0
+        .long   $7fff0          ; SSP
+        .long   start           ; PC
+        .org    $400
+start:  move.w  #$5a5a,$1000.w
+loop:   addq.w  #1,$1002.w
+        cmpi.w  #$1234,$1004.w
+        bne.s   loop
+        move.w  $1004.w,$1006.w
+done:   bra.s   done

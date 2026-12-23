@@ -1,0 +1,6 @@
+;
+; Loader: a table of entries written with 16-bit writes
+;   .long DEST, COUNT  then COUNT words, padded to 4 bytes   (copy)
+;   .long DEST+1, COUNT, VALUE                              (fill)
+;   .long 0                                                  (end)
+; then the master sleeps with interrupts masked.

@@ -1,0 +1,11 @@
+scale=2
+fullscreen=1
+volume=90
+mute=1
+rewind=1
+slot=1
+fps=1
+scaling=0
+shape=0
+filter=0
+polygons=1
